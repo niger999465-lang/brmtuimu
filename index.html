@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>BROMMEN — Vượt Link Nhận Lượt Túi Mù</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+  body {
+    background-color: #0d0b17;
+    background-image: radial-gradient(circle at 50% 0%, #2a1b38 0%, transparent 55%), linear-gradient(45deg, #0d0b17 25%, transparent 25%, transparent 75%, #0d0b17 75%, #0d0b17);
+    background-size: 100% 100%, 20px 20px;
+    color: #fff; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px;
+  }
+  .container { max-width: 420px; width: 100%; text-align: center; }
+  .avatar { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 3px solid #a855f7; box-shadow: 0 0 20px rgba(168, 85, 247, 0.55); margin-bottom: 12px; }
+  .name { font-size: 24px; font-weight: 800; text-transform: uppercase; }
+  .subtitle { color: #9ca3af; font-size: 13px; margin: 4px 0 20px; }
+  .card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 20px; backdrop-filter: blur(10px); margin-bottom: 18px; text-align: left;
+  }
+  .row { display: flex; justify-content: space-between; font-size: 13px; color: #cbd5e1; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .badge-ok { color: #22c55e; font-weight: 800; }
+  .badge-lock { color: #ff0055; font-weight: 800; }
+  .btn {
+    width: 100%; border: none; border-radius: 12px; padding: 13px 16px;
+    font-size: 14px; font-weight: 800; cursor: pointer; transition: 0.2s; margin-top: 8px; display: block; text-align: center; text-decoration: none;
+  }
+  .btn-primary { background: linear-gradient(90deg, #a855f7, #06b6d4); color: #fff; }
+  .btn-claim { background: linear-gradient(90deg, #22c55e, #10b981); color: #05110a; }
+  .btn-bypass { background: #ff0055; color: #fff; box-shadow: 0 4px 16px rgba(255, 0, 85, 0.35); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .status-box {
+    margin-top: 12px; padding: 12px; border-radius: 12px; font-size: 13px;
+    background: rgba(0,0,0,0.35); border: 1px dashed rgba(255,255,255,0.15); color: #e2e8f0;
+  }
+  .mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .bag-preview {
+    background: rgba(255, 192, 203, 0.08); border: 1px solid rgba(244, 114, 182, 0.35);
+    border-radius: 12px; padding: 10px 6px; text-align: center; font-size: 11px; font-weight: 700; color: #fbcfe8;
+  }
+  .admin-toggle { background: none; border: none; color: #64748b; font-size: 12px; cursor: pointer; margin-top: 8px; }
+  .admin-box { display: none; margin-top: 12px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); }
+  input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #fff; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <img src="https://files.catbox.moe/usd8he.jpg" class="avatar" alt="BROMMEN">
+  <div class="name">BROMMEN</div>
+  <div class="subtitle">Hệ thống vượt link lấy lượt Bốc Túi Mù Telegram</div>
+
+  <div class="card">
+    <div class="row">
+      <span>Trạng thái xác thực</span>
+      <span id="verifyStatus" class="badge-lock">Chưa có phiên</span>
+    </div>
+    <p style="font-size: 13px; color: #cbd5e1; line-height: 1.5;">
+      Vượt link thành công để nhận thêm lượt mở <b>6 Túi Mù</b> trực tiếp trên Bot Telegram <b>@brm_mod</b>.
+    </p>
+
+    <div class="mini-grid">
+      <div class="bag-preview">🎁 Túi #01</div>
+      <div class="bag-preview">🎁 Túi #02</div>
+      <div class="bag-preview">🎁 Túi #03</div>
+      <div class="bag-preview">🎁 Túi #04</div>
+      <div class="bag-preview">🎁 Túi #05</div>
+      <div class="bag-preview">🎁 Túi #06</div>
+    </div>
+
+    <div id="actionArea" style="margin-top: 14px;">
+      <button id="btnClaim" class="btn btn-claim" onclick="claimTurn()" disabled>🎟️ Nhận Lượt Vào Bot Telegram</button>
+      <a id="btnBypass" href="https://sitetop.net/AteB3K" target="_blank" class="btn btn-bypass">🚀 Chưa có link? Vượt Link Ngay</a>
+    </div>
+
+    <div id="resultBox" class="status-box">
+      Đang kiểm tra tham số <code>?uid=...&sess=...</code> trên URL...
+    </div>
+  </div>
+
+  <button class="admin-toggle" onclick="toggleAdmin()">⚙️ Cài đặt Admin</button>
+  <div id="adminBox" class="card admin-box">
+    <input type="password" id="adminPass" placeholder="Mật khẩu admin...">
+    <button class="btn btn-primary" onclick="unlockAdmin()">Mở cấu hình</button>
+    <div id="adminControls" style="display:none; margin-top:10px;">
+      <input type="text" id="shortlinkInput" placeholder="Link rút gọn mới (VD: https://sitetop.net/...)">
+      <button class="btn btn-claim" onclick="saveShortlink()">Lưu Link Vượt</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ADMIN_PASS = "khanhdzs1ff";
+  const params = new URLSearchParams(window.location.search);
+  const uid = params.get("uid");
+  const sess = params.get("sess");
+  const vuot = params.get("vuot");
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const savedLink = localStorage.getItem("brommen_shortlink");
+    if (savedLink) document.getElementById("btnBypass").href = savedLink;
+
+    const statusEl = document.getElementById("verifyStatus");
+    const resultEl = document.getElementById("resultBox");
+    const btnClaim = document.getElementById("btnClaim");
+
+    if (uid && sess) {
+      statusEl.innerText = "Hợp lệ (Sẵn sàng nhận)";
+      statusEl.className = "badge-ok";
+      btnClaim.disabled = false;
+      resultEl.innerHTML = `✅ Đã phát hiện phiên cho User ID: <b>${uid}</b><br>Mã phiên: <code>${sess}</code><br>Bấm nút xanh bên trên để gửi lượt về Telegram!`;
+    } else if (vuot === "1") {
+      statusEl.innerText = "Đã vượt (Thiếu UID)";
+      statusEl.className = "badge-ok";
+      resultEl.innerHTML = `⚠️ Bạn đã mở trang với <code>?vuot=1</code>, nhưng chưa có <code>uid</code> & <code>sess</code> từ Bot Telegram. Hãy lấy link mới từ Bot để cộng lượt tự động!`;
+    } else {
+      statusEl.innerText = "Chưa xác thực";
+      statusEl.className = "badge-lock";
+      resultEl.innerHTML = `🔒 Vui lòng bấm <b>Lấy lượt</b> trong Bot Telegram để mở link vượt có mã phiên riêng.`;
+    }
+  });
+
+  async function claimTurn() {
+    const btnClaim = document.getElementById("btnClaim");
+    const resultEl = document.getElementById("resultBox");
+    btnClaim.disabled = true;
+    btnClaim.innerText = "⏳ Đang gửi lượt về Bot...";
+
+    try {
+      const res = await fetch("/.netlify/functions/claim-turn", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ uid, sess, turns: 1 })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        resultEl.innerHTML = `🎉 <b>Thành công!</b> ${data.message}`;
+        btnClaim.innerText = "✅ Đã gửi lượt";
+      } else {
+        resultEl.innerHTML = `❌ <b>Thất bại:</b> ${data.message}`;
+        btnClaim.disabled = false;
+        btnClaim.innerText = "🎟️ Thử lại";
+      }
+    } catch (e) {
+      resultEl.innerHTML = `❌ Lỗi kết nối tới Netlify Function: ${e.message}`;
+      btnClaim.disabled = false;
+      btnClaim.innerText = "🎟️ Thử lại";
+    }
+  }
+
+  function toggleAdmin() {
+    const box = document.getElementById("adminBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+  }
+
+  function unlockAdmin() {
+    if (document.getElementById("adminPass").value === ADMIN_PASS) {
+      document.getElementById("adminControls").style.display = "block";
+      document.getElementById("shortlinkInput").value = document.getElementById("btnBypass").href;
+    } else {
+      alert("Sai mật khẩu!");
+    }
+  }
+
+  function saveShortlink() {
+    const link = document.getElementById("shortlinkInput").value.trim();
+    if (!link.startsWith("http")) return alert("Link không hợp lệ!");
+    localStorage.setItem("brommen_shortlink", link);
+    document.getElementById("btnBypass").href = link;
+    alert("Đã cập nhật link vượt!");
+  }
+</script>
+</body>
+</html>
