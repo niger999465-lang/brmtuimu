@@ -3,20 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Thẻ chống cache trình duyệt -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>BROMMEN - Hệ Thống Lấy Key</title>
+<title>BROMMEN - Vượt Link Nhận Lượt</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
-  
+
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
-  
-  body { 
-    background-color: #0d0b17; background-image: radial-gradient(circle at 50% 0%, #2a1b38 0%, transparent 50%), linear-gradient(45deg, #0d0b17 25%, transparent 25%, transparent 75%, #0d0b17 75%, #0d0b17);
-    background-size: 100% 100%, 20px 20px; background-position: 0 0, 10px 10px;
-    color: white; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; overflow-x: hidden;
+
+  body {
+    background-color: #0d0b17;
+    background-image: radial-gradient(circle at 50% 0%, #2a1b38 0%, transparent 50%), linear-gradient(45deg, #0d0b17 25%, transparent 25%, transparent 75%, #0d0b17 75%, #0d0b17);
+    background-size: 100% 100%, 20px 20px;
+    background-position: 0 0, 10px 10px;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
   }
 
   .container { position: relative; z-index: 1; max-width: 400px; width: 100%; text-align: center; }
@@ -26,27 +33,47 @@
   .badge { position: absolute; bottom: 0; right: 0; background: linear-gradient(45deg, #f59e0b, #fbbf24); color: #000; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 20px; border: 2px solid #0d0b17; }
 
   .name { font-size: 26px; font-weight: 800; margin-bottom: 5px; text-transform: uppercase; }
-  .subtitle { color: #9ca3af; font-size: 13px; margin-bottom: 25px; }
-  .key-title { color: #06b6d4; font-weight: 800; font-size: 14px; letter-spacing: 2px; margin-bottom: 15px; text-transform: uppercase; }
+  .subtitle { color: #9ca3af; font-size: 13px; margin-bottom: 22px; }
 
-  .key-card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 20px; backdrop-filter: blur(10px); margin-bottom: 30px; transition: 0.3s; }
-
-  .status-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #9ca3af; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px; }
-  .status-row span:first-child { color: #fff; font-weight: 600; }
-  .dot { display: inline-block; width: 8px; height: 8px; background: #22c55e; border-radius: 50%; margin-right: 5px; }
-
-  .key-display { background: linear-gradient(90deg, #fcd34d, #fbbf24); color: #000; font-size: 20px; font-weight: 800; font-family: monospace; padding: 20px 15px; border-radius: 10px; margin-bottom: 5px; word-break: break-all; user-select: all; }
-
-  .locked-box { display: none; flex-direction: column; justify-content: center; align-items: center; padding: 30px 10px; background: rgba(255, 0, 85, 0.1); border-radius: 10px; border: 1px dashed #ff0055; margin-bottom: 5px; }
-  .locked-box h3 { color: #ff0055; font-size: 18px; margin-bottom: 10px; }
-  .locked-box p { font-size: 13px; color: #ccc; margin-bottom: 20px; }
-  .btn-unlock { background: #ff0055; color: white; text-decoration: none; padding: 12px 25px; border-radius: 8px; font-weight: bold; font-size: 15px; box-shadow: 0 4px 15px rgba(255, 0, 85, 0.4); transition: 0.2s; width: 100%; display: block; }
-
-  .bot-claim-box { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(255,255,255,0.12); text-align: center; }
-  .bot-claim-label { font-size: 11px; color: #06b6d4; font-weight: 800; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase; }
-  .bot-claim-code { background: #141122; border: 1px solid #a855f7; color: #51cf66; font-family: monospace; font-size: 13px; font-weight: 800; padding: 10px; border-radius: 8px; word-break: break-all; margin-bottom: 10px; user-select: all; }
-  .btn-bot-go { background: #229ED9; color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 8px; font-weight: 800; font-size: 13px; display: inline-block; width: 100%; margin-bottom: 6px; }
-  .btn-copy-claim { background: #00cc99; color: #000; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; width: 100%; }
+  .bypass-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    margin-bottom: 22px;
+    text-align: center;
+  }
+  .bypass-title { color: #06b6d4; font-weight: 800; font-size: 13px; letter-spacing: 1.5px; margin-bottom: 12px; text-transform: uppercase; }
+  .code-box {
+    background: #151226;
+    border: 1px solid #a855f7;
+    color: #51cf66;
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 14px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    word-break: break-all;
+    user-select: all;
+  }
+  .btn-action {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .btn-copy { background: #00cc99; color: #000; }
+  .btn-tele { background: #229ED9; color: #fff; }
+  .btn-go { background: #ff0055; color: #fff; }
+  .hint-text { font-size: 12px; color: #cbd5e1; line-height: 1.5; margin-top: 6px; }
 
   .info-section { text-align: left; margin-bottom: 20px; }
   .info-title { font-size: 11px; color: #9ca3af; font-weight: 800; letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase; }
@@ -58,26 +85,6 @@
 
   .music-toggle { position: fixed; top: 20px; right: 20px; width: 55px; height: 55px; border-radius: 50%; background: rgba(168, 85, 247, 0.2); border: 2px solid #a855f7; color: white; font-size: 24px; cursor: pointer; display: flex; justify-content: center; align-items: center; z-index: 100; animation: pulse 2s infinite; }
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(168, 85, 247, 0); } 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0); } }
-
-  /* CSS ADMIN PANEL */
-  .admin-section { display: none; text-align: left; border-top: 1px solid #333; padding-top: 20px; margin-top: 10px; }
-  .admin-title { font-size: 16px; color: #ff0055; margin-bottom: 15px; font-weight: bold; text-align: center; }
-  .input-field { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #222; color: #00ffcc; font-size: 15px; margin-bottom: 10px; outline: none; text-transform: uppercase;}
-  .btn-gen { background: #a855f7; color: #fff; border: none; padding: 12px; font-size: 15px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; margin-bottom: 10px;}
-  .btn-save { background: #00cc99; color: #000; border: none; padding: 12px; font-size: 15px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; margin-bottom: 15px;}
-  .btn-delete { background: #ff0055; color: #fff; border: none; padding: 12px; font-size: 15px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; margin-bottom: 10px;}
-  .btn-toggle-admin { background: transparent; color: #444; border: none; padding: 10px; font-size: 12px; cursor: pointer; width: 100%; margin-top: 10px;}
-  .btn-lock { background: #ff5500; color: white; border: none; padding: 12px; font-size: 15px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; margin-bottom: 10px;}
-
-  .key-history-box { margin-top: 20px; background: #000; border-radius: 10px; border: 1px solid #333; max-height: 250px; overflow-y: auto; }
-  .key-history-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
-  .key-history-table th { background: #1a1a1a; color: #888; padding: 12px 10px; position: sticky; top: 0; }
-  .key-history-table td { padding: 12px 10px; border-bottom: 1px solid #222; font-family: monospace; color: #00ffcc; }
-  .key-history-table td.time { font-family: sans-serif; color: #aaa; }
-  
-  .msg { font-size: 13px; margin-top: 5px; display: none; text-align: center; font-weight: bold; }
-  .msg.success { color: #51cf66; }
-  .msg.error { color: #ff0055; }
 </style>
 </head>
 <body>
@@ -86,36 +93,27 @@
 <audio id="bgMusic" loop><source src="https://files.catbox.moe/lvjllz.mp3" type="audio/mpeg"></audio>
 
 <div class="container">
-  
   <div class="avatar-container">
     <img src="https://files.catbox.moe/usd8he.jpg" class="avatar" alt="Avatar">
     <div class="badge">VIP</div>
   </div>
-  
+
   <div class="name">BROMMEN</div>
-  <div class="subtitle">@brm_mod — Hệ thống lấy Key</div>
+  <div class="subtitle">@brm_mod — Vượt Link Nhận Lượt Bot</div>
 
-  <div class="key-title">Key Ngày Hôm Nay Là</div>
+  <div class="bypass-box">
+    <div class="bypass-title">Mã Nhập Vào Bot Telegram</div>
 
-  <div class="key-card" id="keyCard">
-    <div class="status-row">
-      <span><span class="dot" id="statusDot"></span> Trạng thái</span>
-      <span id="statusText">Đang tải...</span>
-    </div>
-    
-    <div class="key-display" id="userKeyText" style="display: none;">Đang tải key...</div>
-
-    <div class="locked-box" id="lockedBox">
-      <h3>🔒 TRANG ĐÃ KHÓA</h3>
-      <p id="lockReason">Vui lòng vượt link để nhận key!</p>
-      <a href="https://sitetop.net/AteB3K" target="_blank" class="btn-unlock">🚀 Vượt Link Lấy Key</a>
+    <div id="claimReady" style="display: none;">
+      <div class="code-box" id="claimCodeText">Đang tạo mã...</div>
+      <button class="btn-action btn-copy" onclick="copyCode()">📋 Copy Mã Nhập Vào Tele</button>
+      <a id="openBotBtn" href="#" class="btn-action btn-tele">✈️ Mở Bot &amp; Nhập Tự Động</a>
+      <p class="hint-text">Copy mã trên rồi dán vào khung chat Bot Telegram để cộng lượt bốc túi mù.</p>
     </div>
 
-    <div class="bot-claim-box" id="botClaimBox">
-      <div class="bot-claim-label">🎟️ Mã Nhận Lượt Bốc Túi Mù Bot</div>
-      <div class="bot-claim-code" id="botClaimCode"></div>
-      <a id="openBotBtn" href="#" class="btn-bot-go">✈️ Gửi Lượt Vào Bot Telegram</a>
-      <button class="btn-copy-claim" onclick="copyBotClaim()">📋 Copy Mã Gửi Vào Bot</button>
+    <div id="needBypass" style="display: none;">
+      <p class="hint-text" style="margin-bottom: 14px;">Vui lòng lấy link từ Bot Telegram hoặc vượt link qua sitetop để nhận mã nhập vào Telegram.</p>
+      <a href="https://sitetop.net/AteB3K" target="_blank" class="btn-action btn-go">🚀 Vượt Link SiteTop</a>
     </div>
   </div>
 
@@ -139,394 +137,113 @@
       <div class="tele-arrow">➔</div>
     </a>
   </div>
-
-  <button class="btn-toggle-admin" onclick="toggleAdminLogin()">🔒 Đăng nhập Admin</button>
-
-  <div class="admin-section" id="adminPanel">
-    <div id="loginForm">
-      <div class="admin-title">🔐 NHẬP MẬT KHẨU ADMIN</div>
-      <input type="password" class="input-field" id="adminPass" placeholder="Nhập mật khẩu..." style="text-transform: none;">
-      <button class="btn-save" onclick="loginAdmin()">Đăng Nhập</button>
-      <div class="msg" id="loginMsg"></div>
-    </div>
-
-    <div id="manageForm" style="display: none;">
-      <div class="admin-title">⚙️ QUẢN LÝ KEY</div>
-      
-      <button class="btn-gen" onclick="generateRandomKey()">🎲 Tạo Key Tự Động</button>
-      <input type="text" class="input-field" id="newKeyInput" placeholder="Nhập hoặc tạo Key mới...">
-      <button class="btn-save" onclick="saveKey()">💾 Lưu Key</button>
-      
-      <hr style="border-color: #333; margin: 15px 0;">
-      
-      <button class="btn-lock" id="btnLock" onclick="toggleLockPage()">🔒 Khóa Trang Ngay</button>
-      <div style="margin-top:15px; padding:12px; background:#171421; border:1px solid #333; border-radius:10px;">
-        <div class="admin-title" style="font-size:14px; color:#06b6d4;">⏰ GIỜ TỰ ĐỘNG KHÓA LẠI</div>
-        <label for="autoLockTimeInput" style="display:block; color:#aaa; font-size:12px; margin-bottom:7px;">Chọn giờ hệ thống tự khóa trang mỗi ngày:</label>
-        <input type="time" id="autoLockTimeInput" class="input-field" style="text-transform:none;">
-        <button class="btn-save" onclick="saveAutoLockTime()">💾 Lưu giờ khóa</button>
-        <p style="font-size:12px; color:#888;">Ví dụ đặt 22:00: trang sẽ tự khóa lúc 22:00 hằng ngày. Khi vượt link thành công, trang được mở đến giờ khóa tiếp theo.</p>
-      </div>
-
-      <button class="btn-delete" onclick="deleteKey()">🗑️ Tạo Key Mới Thay Thế</button>
-      
-      <hr style="border-color: #333; margin: 15px 0;">
-      <div class="admin-title" style="font-size: 14px; color: #06b6d4; margin-bottom: 10px;">⏰ HẸN GIỜ RESET KEY</div>
-      <div style="display: flex; gap: 10px; margin-bottom: 10px;">
-        <input type="time" id="resetTimeInput" class="input-field" style="margin-bottom:0; text-transform:none;">
-        <button class="btn-save" onclick="saveResetTime()" style="margin-bottom:0; width: 100px; padding: 12px 5px;">Lưu Giờ</button>
-      </div>
-      <p style="font-size: 12px; color: #888; margin-bottom: 15px;">Hệ thống sẽ tự động reset key mới vào đúng giờ này.</p>
-
-      <div class="msg" id="manageMsg"></div>
-
-      <div style="margin-top: 25px;">
-        <div style="font-size: 14px; color: #06b6d4; font-weight: bold; margin-bottom: 10px; text-transform: uppercase;">📋 Danh sách Key hôm nay</div>
-        <div class="key-history-box">
-          <table class="key-history-table">
-            <thead>
-              <tr>
-                <th>Key</th>
-                <th>Thời Gian</th>
-              </tr>
-            </thead>
-            <tbody id="historyTableBody"></tbody>
-          </table>
-        </div>
-        <button onclick="clearHistory()" style="margin-top: 10px; background: transparent; color: #ff5555; border: 1px solid #ff5555; padding: 8px 15px; font-size: 12px; border-radius: 5px; cursor: pointer; width: 100%;">Xóa Toàn Bộ Lịch Sử</button>
-      </div>
-
-    </div>
-  </div>
-
 </div>
 
 <script>
-  const MA_BI_MAT = "khanhdzs1ff";
-  const BOT_USERNAME = "TEN_BOT_CUA_BAN"; // Đổi thành username bot tele của bạn (bỏ @)
-  const SECRET_SALT = "BROMMEN_2026_KEY";    // Khớp với SECRET_SALT trong bot.py
+  const BOT_USERNAME = "TEN_BOT_CUA_BAN"; // Đổi thành username bot tele (bỏ @)
+  const SECRET_SALT = "BROMMEN_2026_KEY";    // Khớp với bot.py
 
   async function sha256Hex(text) {
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
   }
 
-  async function initBotClaimFromUrl() {
+  window.onload = async function() {
     const params = new URLSearchParams(window.location.search);
     const uid = params.get("uid");
     const sess = params.get("sess");
-    if (!uid || !sess) return;
 
-    const fullHash = await sha256Hex(`${uid}:${sess}:${SECRET_SALT}`);
-    const sig = fullHash.slice(0, 10).toUpperCase();
-    const code = `BRM_${uid}_${sess}_${sig}`;
-
-    localStorage.setItem("brommen_manual_lock", "0");
-    document.getElementById("botClaimBox").style.display = "block";
-    document.getElementById("botClaimCode").innerText = code;
-    document.getElementById("openBotBtn").href = `https://t.me/${BOT_USERNAME}?start=${code}`;
-  }
-
-  function copyBotClaim() {
-    const code = document.getElementById("botClaimCode").innerText;
-    navigator.clipboard.writeText(code);
-    alert("Đã copy mã nhận lượt: " + code);
-  }
-  
-  function createRandomKey() {
-    const numbers = "0123456789", letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", specials = "!@#$%^&*";
-    let arr = [];
-    for(let i=0; i<3; i++) arr.push(numbers[Math.floor(Math.random() * numbers.length)]);
-    for(let i=0; i<4; i++) arr.push(letters[Math.floor(Math.random() * letters.length)]);
-    for(let i=0; i<2; i++) arr.push(specials[Math.floor(Math.random() * specials.length)]);
-    for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
-    return "BROMMEN_" + arr.join("");
-  }
-
-  function saveToHistory(key) {
-    let history = JSON.parse(localStorage.getItem('brommen_history') || '[]');
-    const now = new Date();
-    const timeStr = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
-    
-    if (!history.find(item => item.key === key)) {
-      history.push({ key: key, time: timeStr });
-      localStorage.setItem('brommen_history', JSON.stringify(history));
+    if (uid && sess) {
+      const hex = await sha256Hex(`${uid}:${sess}:${SECRET_SALT}`);
+      const sig = hex.slice(0, 10).toUpperCase();
+      const code = `BRM_${uid}_${sess}_${sig}`;
+      document.getElementById("claimReady").style.display = "block";
+      document.getElementById("claimCodeText").innerText = code;
+      document.getElementById("openBotBtn").href = `https://t.me/${BOT_USERNAME}?start=${code}`;
+    } else {
+      document.getElementById("needBypass").style.display = "block";
     }
-  }
-
-  function renderHistory() {
-    const tbody = document.getElementById('historyTableBody');
-    let history = JSON.parse(localStorage.getItem('brommen_history') || '[]');
-    
-    tbody.innerHTML = '';
-    if (history.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="2" style="text-align:center; color:#555;">Chưa có key nào.</td></tr>';
-      return;
-    }
-    history.slice().reverse().forEach(item => {
-      tbody.innerHTML += `<tr><td>${item.key}</td><td class="time">${item.time}</td></tr>`;
-    });
-  }
-
-  function clearHistory() {
-    if(confirm("Bạn có chắc muốn xóa toàn bộ lịch sử key hôm nay?")) {
-      localStorage.removeItem('brommen_history');
-      renderHistory();
-    }
-  }
-
-  function checkAutoReset() {
-    const now = new Date();
-    let resetTimeStr = localStorage.getItem('brommen_reset_time') || "00:00"; 
-    const [resetHour, resetMinute] = resetTimeStr.split(':').map(Number);
-    
-    let resetDate = new Date();
-    resetDate.setHours(resetHour, resetMinute, 0, 0);
-
-    if (now < resetDate) {
-        resetDate.setDate(resetDate.getDate() - 1);
-    }
-
-    let savedLastReset = localStorage.getItem('brommen_last_reset_time');
-    let savedKey = localStorage.getItem('brommen_current_key');
-
-    if (!savedLastReset || parseInt(savedLastReset) < resetDate.getTime()) {
-        savedKey = createRandomKey();
-        localStorage.setItem('brommen_current_key', savedKey);
-        localStorage.setItem('brommen_last_reset_time', resetDate.getTime()); 
-        saveToHistory(savedKey);
-    }
-
-    let nextResetDate = new Date(resetDate);
-    nextResetDate.setDate(nextResetDate.getDate() + 1);
-    const timeUntilReset = nextResetDate - now;
-    
-    if (timeUntilReset > 0) {
-        setTimeout(() => {
-            window.location.reload();
-        }, timeUntilReset);
-    }
-  }
-
-  function checkKeyStatus() {
-    let savedKey = localStorage.getItem('brommen_current_key');
-    const params = new URLSearchParams(window.location.search);
-    const completedBypass = params.get('vuot') === '1' || (params.get('uid') && params.get('sess'));
-    const autoLockTime = localStorage.getItem('brommen_auto_lock_time') || '22:00';
-
-    function getNextAutoLockTimestamp() {
-      const parts = autoLockTime.split(':').map(Number);
-      const lockAt = new Date();
-      lockAt.setHours(parts[0], parts[1], 0, 0);
-      if (lockAt.getTime() <= Date.now()) lockAt.setDate(lockAt.getDate() + 1);
-      return lockAt.getTime();
-    }
-
-    if (completedBypass) {
-      localStorage.setItem('brommen_manual_lock', '0');
-      localStorage.setItem('brommen_unlock_until', String(getNextAutoLockTimestamp()));
-    }
-
-    let isAdminLocked = localStorage.getItem('brommen_manual_lock') !== '0';
-    const unlockUntil = Number(localStorage.getItem('brommen_unlock_until') || 0);
-
-    if (!isAdminLocked && unlockUntil > 0 && Date.now() >= unlockUntil) {
-      localStorage.setItem('brommen_manual_lock', '1');
-      localStorage.removeItem('brommen_unlock_until');
-      isAdminLocked = true;
-    }
-
-    if (localStorage.getItem('brommen_manual_lock') === null) {
-      localStorage.setItem('brommen_manual_lock', '1');
-      isAdminLocked = true;
-    }
-
-    updateLockButton(isAdminLocked);
-
-    if (isAdminLocked) {
-      document.getElementById('userKeyText').style.display = 'none';
-      document.getElementById('lockedBox').style.display = 'flex';
-      document.getElementById('lockReason').innerText = "Vui lòng vượt link để nhận key!";
-      document.getElementById('statusText').innerText = 'Đã khóa';
-      document.getElementById('statusDot').style.background = '#ff0055';
-      document.getElementById('keyCard').style.borderColor = 'rgba(255, 0, 85, 0.3)';
-      return;
-    }
-
-    if (!savedKey) {
-      savedKey = createRandomKey();
-      localStorage.setItem('brommen_current_key', savedKey);
-      saveToHistory(savedKey);
-    }
-
-    document.getElementById('userKeyText').innerText = savedKey;
-    document.getElementById('userKeyText').style.display = 'block';
-    document.getElementById('lockedBox').style.display = 'none';
-    document.getElementById('statusText').innerText = 'Đã mở khóa';
-    document.getElementById('statusDot').style.background = '#22c55e';
-    document.getElementById('keyCard').style.borderColor = 'rgba(255, 255, 255, 0.1)';
-  }
-
-  window.onload = async function() { 
-    checkAutoReset();
-    await initBotClaimFromUrl();
-    checkKeyStatus(); 
   };
 
-  // XỬ LÝ NHẠC
+  function copyCode() {
+    const text = document.getElementById("claimCodeText").innerText;
+    navigator.clipboard.writeText(text);
+    alert("Đã copy mã: " + text + "\nHãy dán gửi vào Bot Telegram để nhận lượt!");
+  }
+
   const audio = document.getElementById('bgMusic');
   const musicBtn = document.getElementById('musicBtn');
   let isPlaying = false;
   function toggleMusic(event) {
-    if (event) event.stopPropagation(); 
-    if (isPlaying) { audio.pause(); musicBtn.innerText = "🔇"; isPlaying = false; } 
+    if (event) event.stopPropagation();
+    if (isPlaying) { audio.pause(); musicBtn.innerText = "🔇"; isPlaying = false; }
     else { audio.play().then(() => { musicBtn.innerText = "🔊"; isPlaying = true; }).catch(e => console.log(e)); }
   }
   function playMusicOnInteraction() {
     if (!isPlaying && audio.paused) {
-      audio.play().then(() => { isPlaying = true; musicBtn.innerText = "🔊"; document.body.removeEventListener('click', playMusicOnInteraction); document.body.removeEventListener('touchstart', playMusicOnInteraction); }).catch(e => console.log(e));
+      audio.play().then(() => {
+        isPlaying = true;
+        musicBtn.innerText = "🔊";
+        document.body.removeEventListener('click', playMusicOnInteraction);
+        document.body.removeEventListener('touchstart', playMusicOnInteraction);
+      }).catch(e => console.log(e));
     }
   }
   document.body.addEventListener('click', playMusicOnInteraction);
   document.body.addEventListener('touchstart', playMusicOnInteraction);
-
-  // LOGIC ADMIN
-  function toggleAdminLogin() {
-    const panel = document.getElementById('adminPanel');
-    panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
-  }
-
-  function loginAdmin() {
-    const pass = document.getElementById('adminPass').value;
-    const msg = document.getElementById('loginMsg');
-
-    if (pass === MA_BI_MAT) {
-      document.getElementById('loginForm').style.display = 'none';
-      document.getElementById('manageForm').style.display = 'block';
-      document.getElementById('adminPass').value = ""; 
-      document.getElementById('newKeyInput').value = localStorage.getItem('brommen_current_key') || "";
-      document.getElementById('resetTimeInput').value = localStorage.getItem('brommen_reset_time') || "00:00";
-      renderHistory(); 
-    } else {
-      msg.innerText = "❌ Sai mật khẩu!";
-      msg.className = "msg error";
-      msg.style.display = 'block';
-      setTimeout(() => { msg.style.display = 'none'; }, 2000);
-    }
-  }
-
-  function saveResetTime() {
-    const timeVal = document.getElementById('resetTimeInput').value;
-    if(!timeVal) {
-        alert("Vui lòng chọn giờ!");
-        return;
-    }
-    localStorage.setItem('brommen_reset_time', timeVal);
-    
-    const msg = document.getElementById('manageMsg');
-    msg.innerText = "✅ Đã lưu giờ reset: " + timeVal;
-    msg.className = "msg success";
-    msg.style.display = 'block';
-    setTimeout(() => { msg.style.display = 'none'; }, 2000);
-    
-    window.location.reload();
-  }
-
-  function saveAutoLockTime() {
-    const timeVal = document.getElementById('autoLockTimeInput').value;
-    const msg = document.getElementById('manageMsg');
-
-    if (!timeVal) {
-      msg.innerText = "Vui lòng chọn giờ tự khóa!";
-      msg.className = "msg error";
-      msg.style.display = 'block';
-      return;
-    }
-
-    localStorage.setItem('brommen_auto_lock_time', timeVal);
-    msg.innerText = "✅ Đã lưu giờ tự khóa hằng ngày: " + timeVal;
-    msg.className = "msg success";
-    msg.style.display = 'block';
-    setTimeout(() => { msg.style.display = 'none'; }, 3000);
-  }
-
-  function toggleLockPage() {
-    let isManualLock = localStorage.getItem('brommen_manual_lock');
-    if (isManualLock === null) isManualLock = '1';
-
-    const newState = isManualLock === '1' ? '0' : '1';
-    localStorage.setItem('brommen_manual_lock', newState);
-    localStorage.removeItem('brommen_unlock_until');
-    updateLockButton(newState === '1');
-    checkKeyStatus();
-
-    const msg = document.getElementById('manageMsg');
-    msg.innerText = newState === '1' ? "🔒 Đã khóa trang!" : "🔓 Đã mở khóa trang!";
-    msg.className = "msg success";
-    msg.style.display = 'block';
-    setTimeout(() => { msg.style.display = 'none'; }, 2000);
-  }
-
-  function updateLockButton(isLocked) {
-    const btn = document.getElementById('btnLock');
-    if (isLocked) {
-      btn.innerText = "🔓 Mở Khóa Trang";
-      btn.style.background = "#00cc99";
-      btn.style.color = "#000";
-    } else {
-      btn.innerText = "🔒 Khóa Trang Ngay";
-      btn.style.background = "#ff5500";
-      btn.style.color = "white";
-    }
-  }
-
-  function generateRandomKey() {
-    const newKey = createRandomKey();
-    document.getElementById('newKeyInput').value = newKey;
-    document.getElementById('manageMsg').style.display = 'none';
-  }
-
-  function saveKey() {
-    const newKey = document.getElementById('newKeyInput').value.trim();
-    const msg = document.getElementById('manageMsg');
-
-    if (newKey === "") {
-      msg.innerText = "Vui lòng nhập key!";
-      msg.className = "msg error";
-      msg.style.display = 'block';
-      return;
-    }
-
-    const finalKey = newKey.toUpperCase();
-    localStorage.setItem('brommen_current_key', finalKey);
-    document.getElementById('userKeyText').innerText = finalKey;
-
-    saveToHistory(finalKey);
-    renderHistory();
-
-    msg.innerText = "✅ Đã lưu Key!";
-    msg.className = "msg success";
-    msg.style.display = 'block';
-    setTimeout(() => { msg.style.display = 'none'; }, 2000);
-  }
-
-  function deleteKey() {
-    const msg = document.getElementById('manageMsg');
-    const newKey = createRandomKey();
-
-    localStorage.setItem('brommen_current_key', newKey);
-    document.getElementById('userKeyText').innerText = newKey;
-    document.getElementById('newKeyInput').value = newKey;
-
-    saveToHistory(newKey);
-    renderHistory();
-
-    msg.innerText = "✅ Đã tạo Key mới thay thế!";
-    msg.className = "msg success";
-    msg.style.display = 'block';
-    setTimeout(() => { msg.style.display = 'none'; }, 2000);
-  }
 </script>
 
 </body>
 </html>
+```[cite: 1]
+
+---
+
+### 2. File `keys_pool.json` (Chứa Key VIP, Dịch Vụ, Lượt, Túi Trống & Tỉ Lệ)
+Tách biệt hoàn toàn trong 1 file JSON. Dùng `type`: `"vip"` (Key VIP — bốc trúng tự xóa), `"dv"` (Dịch vụ), `"turn"` (+Lượt), `"miss"` (Túi trống).
+
+```json
+{
+  "items": [
+    {
+      "id": 1,
+      "label": "Key VIP",
+      "key_value": "VIP-BROMMEN-8881",
+      "type": "vip",
+      "rate": 10.0,
+      "delete_on_win": true
+    },
+    {
+      "id": 2,
+      "label": "Key VIP",
+      "key_value": "VIP-BROMMEN-8882",
+      "type": "vip",
+      "rate": 10.0,
+      "delete_on_win": true
+    },
+    {
+      "id": 3,
+      "label": "Dịch Vụ (DV)",
+      "key_value": "DV-SUPPORT-PRO",
+      "type": "dv",
+      "rate": 20.0,
+      "delete_on_win": false
+    },
+    {
+      "id": 4,
+      "label": "+1 Lượt",
+      "key_value": "+1_TURN",
+      "type": "turn",
+      "rate": 25.0,
+      "delete_on_win": false
+    },
+    {
+      "id": 5,
+      "label": "Túi Trống",
+      "key_value": "EMPTY",
+      "type": "miss",
+      "rate": 35.0,
+      "delete_on_win": false
+    }
+  ]
+}
